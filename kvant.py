@@ -80,6 +80,7 @@ class Reader:
         self.pos = 0            # где сейчас курсор
 
     def take(self, n: int) -> bytes:
+
         if n < 0 or self.pos + n > len(self.data):
             raise LoadError('недостаточно данных')
         result = self.data[self.pos:self.pos + n]
@@ -96,7 +97,6 @@ class Reader:
         return int.from_bytes(self.take(4), 'big')
 
 def load(data: bytes) -> Cartridge:
-    """Разобрать картридж и проверить его целостность."""
 
     if len(data) < 36:
         raise LoadError('файл слишком короткий')
@@ -183,31 +183,88 @@ OPERAND_SIZE = {'i': 4, 'b': 1, 'w': 2, 'a': 2}
 
 
 def decode(code: bytes, pc: int):
-    """Расшифровать одну команду по адресу pc.
 
-    Вернуть кортеж (мнемоника, [операнды], адрес_следующей_команды)
-    или None, если такого кода операции нет в OPCODES.
+    if pc < 0 or pc >= len(code):
+        raise LoadError('неверный адрес команды')
 
-    decode(bytes([0x01, 0, 0, 0, 42]), 0)  ->  ('PUSH', [42], 5)
-    decode(bytes([0x2B, 0, 8, 1]), 0)      ->  ('CALL', [8, 1], 4)
-    """
-    # TODO 2.1  Не забудьте: i32 — со знаком (int.from_bytes(..., 'big', signed=True)).
-    raise NotImplementedError('Глава 2: decode')
+    if code[pc] not in OPCODES:
+        return None
 
+    name, form = OPCODES[code[pc]]
+    p = pc + 1
+    args = []
+
+    for t in form:
+        size = OPERAND_SIZE[t]
+        raw = code[p:p + size]
+
+        if len(raw) != size:
+            raise LoadError('недостаточно данных команды')
+
+        value = int.from_bytes(raw, 'big', signed=(t == 'i'))
+        args.append(value)
+        p += size
+
+    return name, args, p
 
 def disassemble(cart: Cartridge) -> str:
-    """Листинг всего кода в формате главы 2.
+    name_to_form = {name: form for name, form in OPCODES.values()}
+    labels = {cart.entry}
 
-    L_0008:
-      0008  LOAD    0
-      0010  JZ      L_0019
-      006C  PRINTS  0    ; 'ПРИВЕТ, КВАНТ-6!\\n'
+    pc = 0
 
-    Метки L_XXXX — у адресов, на которые ведут переходы/вызовы, и у точки входа.
-    Неизвестный байт печатается как  ??      0x40  и разбор идёт дальше со следующего байта.
-    """
-    # TODO 2.2  Сделайте два прохода: сначала соберите адреса меток, потом печатайте.
-    raise NotImplementedError('Глава 2: disassemble')
+    while pc < len(cart.code):
+        result = decode(cart.code, pc)
+
+        if result is None:
+            pc += 1
+            continue
+
+        name, args, next_pc = result
+        form = name_to_form[name]
+
+        for t, value in zip(form, args):
+            if t == 'a':
+                labels.add(value)
+
+        pc = next_pc
+
+    lines = []
+    pc = 0
+
+    while pc < len(cart.code):
+        if pc in labels:
+            label = f'L_{pc:04X}:'
+            if pc == cart.entry:
+                label += '    ; точка входа'
+            lines.append(label)
+
+        result = decode(cart.code, pc)
+
+        if result is None:
+            lines.append(f'  {pc:04X}  ??      0x{cart.code[pc]:02X}')
+            pc += 1
+            continue
+
+        name, args, next_pc = result
+        form = name_to_form[name]
+        operands = []
+
+        for t, value in zip(form, args):
+            if t == 'a':
+                operands.append(f'L_{value:04X}')
+            else:
+                operands.append(str(value))
+
+        line = f'  {pc:04X}  {name:<8}{", ".join(operands)}'
+
+        if name == 'PRINTS' and 0 <= args[0] < len(cart.consts):
+            line += f'    ; {cart.consts[args[0]]!r}'
+
+        lines.append(line)
+        pc = next_pc
+
+    return '\n'.join(lines)
 
 
 # ════════════════════════════════════════════════════════════════════════
