@@ -1,0 +1,271 @@
+[33mcommit bc505ccee4fc65d78cebf63ac82fc80faeb8f850[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m
+Author: dexamethas0ne <ove627094@gmail.com>
+Date:   Sat Nov 28 14:02:17 2026 +0300
+
+    Initial project setup
+
+[1mdiff --git a/.idea/.gitignore b/.idea/.gitignore[m
+[1mnew file mode 100644[m
+[1mindex 0000000..f3b42f4[m
+[1m--- /dev/null[m
+[1m+++ b/.idea/.gitignore[m
+[36m@@ -0,0 +1,12 @@[m
+[32m+[m[32m# Default ignored files[m
+[32m+[m[32m/shelf/[m
+[32m+[m[32m/workspace.xml[m
+[32m+[m[32m# Markdown personal settings[m
+[32m+[m[32m/markdown.xml[m
+[32m+[m[32m# Editor-based HTTP Client requests[m
+[32m+[m[32m/httpRequests/[m
+[32m+[m[32m# Ignored default folder with query files[m
+[32m+[m[32m/queries/[m
+[32m+[m[32m# Datasource local storage ignored files[m
+[32m+[m[32m/dataSources/[m
+[32m+[m[32m/dataSources.local.xml[m
+[1mdiff --git a/.idea/inspectionProfiles/profiles_settings.xml b/.idea/inspectionProfiles/profiles_settings.xml[m
+[1mnew file mode 100644[m
+[1mindex 0000000..105ce2d[m
+[1m--- /dev/null[m
+[1m+++ b/.idea/inspectionProfiles/profiles_settings.xml[m
+[36m@@ -0,0 +1,6 @@[m
+[32m+[m[32m<component name="InspectionProjectProfileManager">[m
+[32m+[m[32m  <settings>[m
+[32m+[m[32m    <option name="USE_PROJECT_PROFILE" value="false" />[m
+[32m+[m[32m    <version value="1.0" />[m
+[32m+[m[32m  </settings>[m
+[32m+[m[32m</component>[m
+\ No newline at end of file[m
+[1mdiff --git a/.idea/kvant6_start.iml b/.idea/kvant6_start.iml[m
+[1mnew file mode 100644[m
+[1mindex 0000000..b06eb0c[m
+[1m--- /dev/null[m
+[1m+++ b/.idea/kvant6_start.iml[m
+[36m@@ -0,0 +1,14 @@[m
+[32m+[m[32m<?xml version="1.0" encoding="UTF-8"?>[m
+[32m+[m[32m<module type="PYTHON_MODULE" version="4">[m
+[32m+[m[32m  <component name="NewModuleRootManager">[m
+[32m+[m[32m    <content url="file://$MODULE_DIR$" />[m
+[32m+[m[32m    <orderEntry type="jdk" jdkName="~\AppData\Local\Microsoft\WindowsApps\python3.exe" jdkType="Python SDK" />[m
+[32m+[m[32m    <orderEntry type="sourceFolder" forTests="false" />[m
+[32m+[m[32m  </component>[m
+[32m+[m[32m  <component name="PackageRequirementsSettings" />[m
+[32m+[m[32m  <component name="PyDocumentationSettings">[m
+[32m+[m[32m    <option name="format" value="PLAIN" />[m
+[32m+[m[32m  </component>[m
+[32m+[m[32m  <component name="ReSTService" />[m
+[32m+[m[32m  <component name="TestRunnerService" />[m
+[32m+[m[32m</module>[m
+\ No newline at end of file[m
+[1mdiff --git a/.idea/misc.xml b/.idea/misc.xml[m
+[1mnew file mode 100644[m
+[1mindex 0000000..557d276[m
+[1m--- /dev/null[m
+[1m+++ b/.idea/misc.xml[m
+[36m@@ -0,0 +1,4 @@[m
+[32m+[m[32m<?xml version="1.0" encoding="UTF-8"?>[m
+[32m+[m[32m<project version="4">[m
+[32m+[m[32m  <component name="ProjectRootManager" version="2" project-jdk-name="~\AppData\Local\Microsoft\WindowsApps\python3.exe" project-jdk-type="Python SDK" />[m
+[32m+[m[32m</project>[m
+\ No newline at end of file[m
+[1mdiff --git a/.idea/modules.xml b/.idea/modules.xml[m
+[1mnew file mode 100644[m
+[1mindex 0000000..15a79d1[m
+[1m--- /dev/null[m
+[1m+++ b/.idea/modules.xml[m
+[36m@@ -0,0 +1,8 @@[m
+[32m+[m[32m<?xml version="1.0" encoding="UTF-8"?>[m
+[32m+[m[32m<project version="4">[m
+[32m+[m[32m  <component name="ProjectModuleManager">[m
+[32m+[m[32m    <modules>[m
+[32m+[m[32m      <module fileurl="file://$PROJECT_DIR$/.idea/kvant6_start.iml" filepath="$PROJECT_DIR$/.idea/kvant6_start.iml" />[m
+[32m+[m[32m    </modules>[m
+[32m+[m[32m  </component>[m
+[32m+[m[32m</project>[m
+\ No newline at end of file[m
+[1mdiff --git "a/25\320\232\320\230237.kv6" "b/25\320\232\320\230237.kv6"[m
+[1mnew file mode 100644[m
+[1mindex 0000000..8f2aa3e[m
+Binary files /dev/null and "b/25\320\232\320\230237.kv6" differ
+[1mdiff --git a/BENCH.kv6 b/BENCH.kv6[m
+[1mnew file mode 100644[m
+[1mindex 0000000..a92fa80[m
+Binary files /dev/null and b/BENCH.kv6 differ
+[1mdiff --git a/DEMO.kv6 b/DEMO.kv6[m
+[1mnew file mode 100644[m
+[1mindex 0000000..fbd871e[m
+Binary files /dev/null and b/DEMO.kv6 differ
+[1mdiff --git a/README.txt b/README.txt[m
+[1mnew file mode 100644[m
+[1mindex 0000000..2faa2c1[m
+[1m--- /dev/null[m
+[1m+++ b/README.txt[m
+[36m@@ -0,0 +1,24 @@[m
+[32m+[m[32mЛР 6. Виртуальная машина «Квант-6». Стартовый набор[m
+[32m+[m[32m==================================================[m
+[32m+[m
+[32m+[m[32mЧто внутри:[m
+[32m+[m[32m  kvant.py        — ваша машина (каркас с TODO). Работаете здесь.[m
+[32m+[m[32m  test_kvant.py   — автопроверка по главам. Не меняйте.[m
+[32m+[m[32m  DEMO.kv6        — демонстрационный картридж с известным результатом.[m
+[32m+[m[32m  BENCH.kv6       — бенчмарк для главы 7 (оптимизация).[m
+[32m+[m
+[32m+[m[32mЧто добавить самим:[m
+[32m+[m[32m  <ваш номер>.kv6 — ваш личный картридж от преподавателя. Положите его в эту же папку.[m
+[32m+[m
+[32m+[m[32mКак начать в PyCharm:[m
+[32m+[m[32m  1. File > Open… и выберите эту папку.[m
+[32m+[m[32m  2. Откройте test_kvant.py, правый клик, Run 'test_kvant'.[m
+[32m+[m[32m     Внизу появится список глав: пока все «ещё не начаты».[m
+[32m+[m[32m  3. Откройте kvant.py и найдите первый TODO (глава 1).[m
+[32m+[m[32m  4. Запуск машины: вкладка Terminal внизу PyCharm, команды вида[m
+[32m+[m[32m        python kvant.py info DEMO.kv6[m
+[32m+[m[32m     (если «python» не находится — попробуйте «py kvant.py info DEMO.kv6»).[m
+[32m+[m
+[32m+[m[32mЗадачник со всеми объяснениями — файл lab6_student.html (откройте в браузере).[m
+[32m+[m[32mЛабораторный журнал ведётся там же, на вкладке «Журнал». Для сдачи скачайте его[m
+[32m+[m[32mкнопкой «Скачать журнал для сдачи» и положите файл в эту папку.[m
+[1mdiff --git a/__pycache__/kvant.cpython-314.pyc b/__pycache__/kvant.cpython-314.pyc[m
+[1mnew file mode 100644[m
+[1mindex 0000000..f9e7cda[m
+Binary files /dev/null and b/__pycache__/kvant.cpython-314.pyc differ
+[1mdiff --git a/kvant.py b/kvant.py[m
+[1mnew file mode 100644[m
+[1mindex 0000000..2684608[m
+[1m--- /dev/null[m
+[1m+++ b/kvant.py[m
+[36m@@ -0,0 +1,635 @@[m
+[32m+[m[32m#!/usr/bin/env python3[m
+[32m+[m[32m# -*- coding: utf-8 -*-[m
+[32m+[m[32m"""[m
+[32m+[m[32mКВАНТ-6 — эмулятор учебной ЭВМ.  Лабораторная работа № 6.[m
+[32m+[m
+[32m+[m[32mЭто ваш рабочий файл. Он уже запускается, но почти ничего не умеет:[m
+[32m+[m[32mв местах, помеченных  TODO, машину предстоит достроить вам.[m
+[32m+[m[32mПорядок работы — по главам задачника (lab6_student.html):[m
+[32m+[m
+[32m+[m[32m    глава 1  — Reader, load()                  -> python kvant.py info DEMO.kv6[m
+[32m+[m[32m    глава 2  — decode(), disassemble()         -> python kvant.py dis  DEMO.kv6[m
+[32m+[m[32m    глава 3  — wrap32, деление, стек, step()   -> python kvant.py run  DEMO.kv6 --no-limit[m
+[32m+[m[32m    глава 4  — CALL/RET, куча без сборки, PIX  -> экран вашего картриджа[m
+[32m+[m[32m    глава 5  — скрытые команды X1–X3           -> КОД-1[m
+[32m+[m[32m    глава 6  — сборщик мусора                  -> КОД-2 и послание[m
+[32m+[m[32m    глава 7  — (бонус) ускорение               -> python kvant.py bench BENCH.kv6[m
+[32m+[m
+[32m+[m[32mПроверка себя:   python test_kvant.py        (или  python test_kvant.py 3  — только глава 3)[m
+[32m+[m
+[32m+[m[32mВсё, что НЕ помечено TODO, — готовые инструменты: командная строка,[m
+[32m+[m[32mсохранение PNG, печать статистики. Их можно не трогать (но читать полезно).[m
+[32m+[m[32m"""[m
+[32m+[m
+[32m+[m[32mimport hashlib[m
+[32m+[m[32mimport os[m
+[32m+[m[32mimport sys[m
+[32m+[m[32mimport time[m
+[32m+[m[32mfrom dataclasses import dataclass, field[m
+[32m+[m
+[32m+[m[32m# Чтобы русские буквы нормально печатались в консоли Windows.[m
+[32m+[m[32mtry:[m
+[32m+[m[32m    sys.stdout.reconfigure(encoding='utf-8')[m
+[32m+[m[32m    sys.stderr.reconfigure(encoding='utf-8')[m
+[32m+[m[32mexcept Exception:[m
+[32m+[m[32m    pass[m
+[32m+[m
+[32m+[m
+[32m+[m[32m# ════════════════════════════════════════════════════════════════════════[m
+[32m+[m[32m#  Ошибки[m
+[32m+[m[32m# ════════════════════════════════════════════════════════════════════════[m
+[32m+[m
+[32m+[m[32mclass LoadError(Exception):[m
+[32m+[m[32m    """Файл не является исправным картриджем."""[m
+[32m+[m
+[32m+[m
+[32m+[m[32mclass VMError(Exception):[m
+[32m+[m[32m    """Машина остановилась с ошибкой (деление на ноль, пустой стек и т. п.)."""[m
+[32m+[m
+[32m+[m
+[32m+[m[32m# ════════════════════════════════════════════════════════════════════════[m
+[32m+[m[32m#  ГЛАВА 1.  Загрузчик[m
+[32m+[m[32m# ════════════════════════════════════════════════════════════════════════[m
+[32m+[m
+[32m+[m[32mMAGIC = b'KVNT'[m
+[32m+[m
+[32m+[m
+[32m+[m[32m@dataclass[m
+[32m+[m[32mclass Cartridge:[m
+[32m+[m[32m    """Всё, что загрузчик достал из файла."""[m
+[32m+[m[32m    owner: str                  # номер студенческого владельца[m
+[32m+[m[32m    kind: int                   # 0 — основной, 1 — бенчмарк, 2 — экзаменационный[m
+[32m+[m[32m    heap: int                   # ёмкость кучи в слотах[m
+[32m+[m[32m    nglobals: int               # сколько глобальных переменных G[...][m
+[32m+[m[32m    entry: int                  # точка входа — адрес первой команды[m
+[32m+[m[32m    consts: list = field(default_factory=list)   # пул строк[m
+[32m+[m[32m    code: bytes = b''           # секция кода[m
+[32m+[m[32m    version: tuple = (1, 0)[m
+[32m+[m
+[32m+[m
+[32m+[m[32mclass Reader:[m
+[32m+[m[32m    """Читает байты по порядку, как курсор в тексте.[m
+[32m+[m
+[32m+[m[32m    r = Reader(b'\\x00\\x2A\\xFF')[m
+[32m+[m[32m    r.u16()  -> 42      (два байта, старший вперёд)[m
+[32m+[m[32m    r.u8()   -> 255[m
+[32m+[m[32m    """[m
+[32m+[m
+[32m+[m[32m    def __init__(self, data: bytes):[m
+[32m+[m[32m        self.data = data[m
+[32m+[m[32m        self.pos = 0            # где сейчас курсор[m
+[32m+[m
+[32m+[m[32m    def take(self, n: int) -> bytes:[m
+[32m+[m[32m        """Вернуть следующие n байтов и сдвинуть курсор. Если байтов не хватает — LoadError."""[m
+[32m+[m[32m        # TODO 1.1  Подсказка: срез  self.data[self.pos : self.pos + n][m
+[32m+[m[32m        raise NotImplementedError('Глава 1: Reader.take')[m
+[32m+[m
+[32m+[m[32m    def u8(self) -> int:[m
+[32m+[m[32m        """1 байт без знака (0…255)."""[m
+[32m+[m[32m        # TODO 1.1[m
+[32m+[m[32m        raise NotImplementedError('Глава 1: Reader.u8')[m
+[32m+[m
+[32m+[m[32m    def u16(self) -> int:[m
+[32m+[m[32m        """2 байта без знака, big-endian."""[m
+[32m+[m[32m        # TODO 1.1  Подсказка: int.from_bytes(..., 'big')[m
+[32m+[m[32m        raise NotImplementedError('Глава 1: Reader.u16')[m
+[32m+[m
+[32m+[m[32m    def u32(self) -> int:[m
+[32m+[m[32m        """4 байта без знака, big-endian."""[m
+[32m+[m[32m        # TODO 1.1[m
+[32m+[m[32m        raise NotImplementedError('Глава 1: Reader.u32')[m
+[32m+[m
+[32m+[m
+[32m+[m[32mdef load(data: bytes) -> Cartridge:[m
+[32m+[m[32m    """Разобрать картридж (формат — в главе 1 задачника).[m
+[32m+[m
+[32m+[m[32m    Проверить: длину, сигнатуру KVNT, SHA-256 (последние 32 байта файла).[m
+[32m+[m[32m    При любой проблеме — raise LoadError('понятное сообщение').[m
+[32m+[m[32m    """[m
+[32m+[m[32m    # TODO 1.2  Порядок полей: сигнатура, версия, владелец, тип, куча,[m
+[32m+[m[32m    #           глобальные, точка входа, пул строк, код, контрольная сумма.[m
+[32m+[m[32m    raise NotImplementedError('Глава 1: load')[m
+[32m+[m
+[32m+[m
+[32m+[m[32m# ════════════════════════════════════════════════════════════════════════[m
+[32m+[m[32m#  ГЛАВА 2.  Команды и дизассемблер[m
+[32m+[m[32m# ════════════════════════════════════════════════════════════════════════[m
+[32m+[m
+[32m+[m[32m# Код операции -> (мнемоника, форма операндов).[m
+[32m+[m[32m# Буквы формы:  i — i32 (4 байта со знаком)   b — u8 (1 байт)[m
+[32m+[m[32m#               w — u16 (номер строки/теста)  a — u16 адрес перехода[m
+[32m+[m[32m# Например, CALL имеет форму 'ab': сначала адрес (2 байта), потом n (1 байт).[m
+[32m+[m[32mOPCODES = {[m
+[32m+[m[32m    0x00: ('NOP', ''),     0x01: ('PUSH', 'i'),  0x02: ('POP', ''),[m
+[32m+[m[32m    0x03: ('DUP', ''),     0x04: ('SWAP', ''),[m
+[32m+[m[32m    0x10: ('ADD', ''),     0x11: ('SUB', ''),    0x12: ('MUL', ''),[m
+[32m+[m[32m    0x13: ('DIV', ''),     0x14: ('MOD', ''),    0x15: ('NEG', ''),[m
+[32m+[m[32m    0x18: ('EQ', ''),      0x19: ('LT', ''),     0x1A: ('GT', ''),   0x1B: ('NOT', ''),[m
+[32m+[m[32m    0x20: ('LOAD', 'b'),   0x21: ('STORE', 'b'), 0x22: ('GLOAD', 'b'), 0x23: ('GSTORE', 'b'),[m
+[32m+[m[32m    0x28: ('JMP', 'a'),    0x29: ('JZ', 'a'),    0x2A: ('JNZ', 'a'),[m
+[32m+[m[32m    0x2B: ('CALL', 'ab'),  0x2C: ('RET', ''),    0x2D: ('HALT', ''),[m
+[32m+[m[32m    0x30: ('NEW', ''),     0x31: ('GETF', ''),   0x32: ('SETF', ''),[m
+[32m+[m[32m    0x33: ('LEN', ''),     0x34: ('MEMINFO', 'b'),[m
+[32m+[m[32m    0x38: ('PRINT', ''),   0x39: ('PRINTC', ''), 0x3A: ('PRINTS', 'w'),[m
+[32m+[m[32m    0x3B: ('PIX', ''),     0x3C: ('ASSERT', 'w'),[m
+[32m+[m[32m    0x40: ('X1', ''),      0x41: ('X2', ''),     0x42: 
